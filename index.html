@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Mejor Amiga 🐾✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Paleta Oscura y Mágica */
+            --bg-dark: #121212;
+            --bg-deep: #1e1e1e;
+            --magic-pink: #ff6bec; /* Neón Rosa */
+            --magic-purple: #8a2be2; /* Neón Morado */
+            --cover-color: #2a2a2a; /* Portada gris muy oscuro */
+            --page-color: #f5e6d3; /* Papel antiguo sutil */
+            --accent-glow: rgba(255, 107, 236, 0.4);
+        }
+
+        body {
+            background: radial-gradient(circle at center, #2c002c, var(--bg-dark));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Efecto de Estrellas de Fondo */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            z-index: -1;
+            opacity: 0.6;
+            animation: starsPulsate 5s infinite alternate;
+        }
+
+        @keyframes starsPulsate {
+            0% { opacity: 0.6; }
+            100% { opacity: 0.3; }
+        }
+
+        .notebook {
+            width: 320px;
+            height: 450px;
+            position: relative;
+            cursor: pointer;
+            perspective: 1500px;
+            filter: drop-shadow(0 0 15px var(--accent-glow));
+        }
+
+        .notebook::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #1a1a1a;
+            top: 5px;
+            left: 5px;
+            border-radius: 10px 20px 20px 10px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+            z-index: 0;
+            border: 1px solid #333;
+        }
+
+        .cover {
+            width: 100%;
+            height: 100%;
+            background: var(--cover-color);
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiMzMzMiIGZpbGwtb3BhY2l0eT0iMC4yIj48cGF0aCBkPSJNMCAwaDQwdjQwSDBWMHptMjAgMjBoMjB2MjBIMjBWMjB6TTAgMjBoMjB2MjBIMFYyMHoyMCAwaDIwdjIwSDIwVjB6Ii8+PC9nPjwvZz48L3N2Zz4=');
+            border-radius: 10px 20px 20px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            box-shadow: 15px 15px 40px rgba(0,0,0,0.6);
+            position: absolute;
+            z-index: 3;
+            transform-origin: left;
+            transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+            border-left: 15px solid #111;
+            overflow: hidden;
+        }
+
+        .cover::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px 20px 20px 10px;
+            box-shadow: inset 0 0 20px var(--accent-glow);
+            pointer-events: none;
+        }
+
+        .cover h1 { 
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem; 
+            margin-top: 10px;
+            background: linear-gradient(to right, var(--magic-pink), var(--magic-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .cover p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            color: #ccc;
+        }
+
+        .bear-container {
+            font-size: 100px;
+            filter: drop-shadow(0 5px 15px var(--magic-purple));
+            position: relative;
+        }
+
+        .winking-cat {
+            animation: catWink 3s infinite;
+        }
+
+        @keyframes catWink {
+            0%, 90%, 100% { content: '🐈‍⬛'; }
+            95% { content: '😉'; }
+        }
+
+        .pages {
+            width: 96%;
+            height: 96%;
+            background-color: var(--page-color);
+            background-image: radial-gradient(#d1c4e9 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            position: absolute;
+            top: 2%;
+            left: 2%;
+            border-radius: 0 15px 15px 0;
+            padding: 35px 30px;
+            box-sizing: border-box;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: inset 5px 0 15px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .pages::before {
+            content: '🐾 🐾 🐾';
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.05;
+            color: var(--magic-purple);
+            top: 10px;
+            right: 10px;
+        }
+
+        .pages h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--magic-purple);
+            font-size: 2.4rem;
+            margin-bottom: 5px;
+            text-shadow: 0 0 5px rgba(138, 43, 226, 0.3);
+            /* Nueva animación de brillo al abrir */
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.8s ease 0.5s;
+        }
+
+        /* Clase nueva para activar el texto */
+        .notebook.open .pages h2, .notebook.open .pages p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pages p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #333;
+            margin: 10px 0;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.8s ease 0.7s;
+        }
+
+        .notebook.open .cover {
+            transform: rotateY(-170deg);
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .floating {
+            position: absolute;
+            bottom: -50px;
+            font-size: 30px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 10;
+            animation: floatUp var(--duration) linear forwards;
+            filter: drop-shadow(0 0 5px white);
+        }
+
+        /* Nueva ráfaga de chispas */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 15;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-115vh) rotate(var(--rotate)) opacity: 0; }
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 10px;
+            font-size: 0.8rem;
+            background: linear-gradient(to right, var(--magic-pink), var(--magic-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="notebook" id="notebook" onclick="toggleNotebook()">
+        <div class="cover">
+            <div class="bear-container">
+                <span class="winking-cat">🐈‍⬛</span>
+            </div>
+            <h1>¡Feliz Cumpleaños!</h1>
+            <p>...Abre tu carta...🌌</p>
+        </div>
+        <div class="pages">
+            <h2>Para la mejor Pancracia💖</h2>
+            <p>Eres la persona que ilumina cada día con tu alegría, gracias Aleja por todo y la libreta es pequeña para escribir lo que siento y por eso solo te digo que eres muy especial y que dios te bendiga simpre...</p>
+            <p style="font-size: 38px; margin: 15px 0;">🐈‍⬛🐾🌟🎁✨</p>
+            <p><strong>¡Te quiero soca!</strong></p>
+        </div>
+    </div>
+
+    <div class="footer"> Yilber.dev 🐾✨</div>
+
+    <script>
+        function toggleNotebook() {
+            const notebook = document.getElementById('notebook');
+            const isOpen = notebook.classList.toggle('open');
+            
+            if(isOpen) {
+                startMagicEffect();
+                createSparkles(); // Llama a la nueva función
+            }
+        }
+
+        // Nueva función: Crea una ráfaga de chispas al centro
+        function createSparkles() {
+            for(let i = 0; i < 40; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                
+                // Direcciones aleatorias para la explosión
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 200 + 50;
+                sparkle.style.setProperty('--x', Math.cos(angle) * dist + "px");
+                sparkle.style.setProperty('--y', Math.sin(angle) * dist + "px");
+                
+                // Color aleatorio entre rosa y morado neón
+                sparkle.style.background = Math.random() > 0.5 ? '#ff6bec' : '#8a2be2';
+                sparkle.style.boxShadow = "0 0 10px " + sparkle.style.background;
+                
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        function startMagicEffect() {
+            const emojis = ['🐈‍⬛', '🐈', '💖', '✨', '🌟', '🌸', '🎈', '🐾', '🌌'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createFloatingEmoji(emojis);
+                }, i * 120);
+            }
+        }
+
+        function createFloatingEmoji(emojis) {
+            const drop = document.createElement('div');
+            drop.className = 'floating';
+            drop.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            const startX = Math.random() * 100;
+            const duration = Math.random() * 3 + 3;
+            const size = Math.random() * 25 + 20;
+            const rotate = (Math.random() * 360 - 180) + "deg";
+
+            drop.style.left = startX + "vw";
+            drop.style.setProperty('--duration', duration + "s");
+            drop.style.setProperty('--rotate', rotate);
+            drop.style.fontSize = size + "px";
+            
+            if (drop.innerHTML === '🐈‍⬛' || drop.innerHTML === '🐈') {
+                drop.style.filter = "drop-shadow(0 0 10px white) drop-shadow(0 0 5px var(--magic-pink))";
+            }
+
+            document.body.appendChild(drop);
+            setTimeout(() => drop.remove(), duration * 1000);
+        }
+    </script>
+</body>
+</html>
